@@ -1,0 +1,205 @@
+{
+  "customers": [
+    {
+      "id": 1,
+      "name": "Example Workshop",
+      "contact": "Demo Alex",
+      "phone": "",
+      "email": "customer1@example.invalid",
+      "address": "Fictional Site 1",
+      "notes": "Synthetic demonstration data."
+    },
+    {
+      "id": 2,
+      "name": "Example Depot",
+      "contact": "Demo Morgan",
+      "phone": "",
+      "email": "customer2@example.invalid",
+      "address": "Fictional Site 2",
+      "notes": "Synthetic demonstration data."
+    },
+    {
+      "id": 3,
+      "name": "Example Services",
+      "contact": "Demo Casey",
+      "phone": "",
+      "email": "customer3@example.invalid",
+      "address": "Fictional Site 3",
+      "notes": "Synthetic demonstration data."
+    }
+  ],
+  "staff": [
+    {
+      "id": 1,
+      "name": "Demo Technician A",
+      "role": "Engineer",
+      "phone": "",
+      "email": "staff1@example.invalid"
+    },
+    {
+      "id": 2,
+      "name": "Demo Technician B",
+      "role": "Maintenance",
+      "phone": "",
+      "email": "staff2@example.invalid"
+    },
+    {
+      "id": 3,
+      "name": "Demo Technician C",
+      "role": "Inspector",
+      "phone": "",
+      "email": "staff3@example.invalid"
+    }
+  ],
+  "jobs": [
+    {
+      "id": 1,
+      "customer_id": 1,
+      "title": "Completed pump repair",
+      "description": "Demonstration work only.",
+      "address": "Fictional Site 1",
+      "start": "2026-12-28 09:00",
+      "end": "2026-12-28 11:00",
+      "status": "Completed",
+      "staff_ids": [
+        1
+      ],
+      "history": [
+        {
+          "at": "2026-12-24T08:00:00",
+          "note": "Demonstration booking created."
+        }
+      ],
+      "materials": [
+        {
+          "name": "Demo seal",
+          "unit": "each",
+          "quantity": "2",
+          "unit_cost": "4.50",
+          "recorded_at": "2026-12-24T08:00:00"
+        }
+      ],
+      "completion": {
+        "completed_at": "2026-12-28 11:00",
+        "work": "Replaced fictional seals.",
+        "follow_up": "None",
+        "recorded_by": "Demo Technician A",
+        "signoff": "Demo Alex",
+        "recorded_at": "2026-12-28T11:00:00"
+      },
+      "created_at": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 2,
+      "customer_id": 2,
+      "title": "Overdue inspection",
+      "description": "Demonstration work only.",
+      "address": "Fictional Site 2",
+      "start": "2026-12-29 13:00",
+      "end": "2026-12-29 14:00",
+      "status": "Booked",
+      "staff_ids": [
+        2
+      ],
+      "history": [
+        {
+          "at": "2026-12-24T08:00:00",
+          "note": "Demonstration booking created."
+        }
+      ],
+      "materials": [],
+      "completion": null,
+      "created_at": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 3,
+      "customer_id": 1,
+      "title": "Today's service",
+      "description": "Demonstration work only.",
+      "address": "Fictional Site 1",
+      "start": "2026-12-31 09:00",
+      "end": "2026-12-31 10:00",
+      "status": "In progress",
+      "staff_ids": [
+        1
+      ],
+      "history": [
+        {
+          "at": "2026-12-24T08:00:00",
+          "note": "Demonstration booking created."
+        }
+      ],
+      "materials": [],
+      "completion": null,
+      "created_at": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 4,
+      "customer_id": 3,
+      "title": "Unassigned equipment check",
+      "description": "Demonstration work only.",
+      "address": "Fictional Site 3",
+      "start": "2027-01-01 10:00",
+      "end": "2027-01-01 12:00",
+      "status": "Booked",
+      "staff_ids": [],
+      "history": [
+        {
+          "at": "2026-12-24T08:00:00",
+          "note": "Demonstration booking created."
+        }
+      ],
+      "materials": [],
+      "completion": null,
+      "created_at": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 5,
+      "customer_id": 2,
+      "title": "Overnight maintenance",
+      "description": "Demonstration work only.",
+      "address": "Fictional Site 2",
+      "start": "2027-01-02 22:00",
+      "end": "2027-01-03 02:00",
+      "status": "Booked",
+      "staff_ids": [
+        2,
+        3
+      ],
+      "history": [
+        {
+          "at": "2026-12-24T08:00:00",
+          "note": "Demonstration booking created."
+        }
+      ],
+      "materials": [],
+      "completion": null,
+      "created_at": "2026-12-24T08:00:00"
+    },
+    {
+      "id": 6,
+      "customer_id": 3,
+      "title": "Cancelled visit",
+      "description": "Demonstration work only.",
+      "address": "Fictional Site 3",
+      "start": "2027-01-05 11:00",
+      "end": "2027-01-05 12:00",
+      "status": "Cancelled",
+      "staff_ids": [],
+      "history": [
+        {
+          "at": "2026-12-24T08:00:00",
+          "note": "Demonstration booking created."
+        }
+      ],
+      "materials": [],
+      "completion": null,
+      "created_at": "2026-12-24T08:00:00"
+    }
+  ],
+  "next_ids": {
+    "customers": 4,
+    "staff": 4,
+    "jobs": 7
+  }
+}

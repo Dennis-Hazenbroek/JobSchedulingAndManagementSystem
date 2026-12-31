@@ -1,88 +1,116 @@
-# Job Scheduling and Management System
+# Job Scheduling and Management System v1.4
 
-A standalone Python command-line application for small teams, workshops and service businesses. Manage customers, jobs, staff allocations, materials, completion records and customer service reports without a database server or external services.
-
-**Version:** 1.0.1 (stable, locally acceptance-tested)  
 **Author:** Dennis Hazenbroek  
-**Platform:** Linux Mint; other platforms with Python 3 may work but have not been acceptance-tested.
+**Version:** 1.4 (approved for publication)  
+**Platform:** Linux Mint  
+
+Single-user Python CLI. Requires Python 3.8+ (standard library only). No migration required for v1.0–v1.3 JSON data, email settings or activity logs. Back up existing data before upgrading. Previous releases remain unchanged.
+
+## Install and run
+
+Extract this archive into the existing project directory, alongside the older program and its data files. On Linux Mint:
+
+```bash
+bash install.sh
+./JobSchedulingandManagementSystem_v1_4.py
+```
+
+Run the 31 offline tests:
+
+```bash
+./test_JobSchedulingandManagementSystem_v1_4.py
+```
+
+Tests mock SMTP, use temporary files, and never send real emails.
 
 ## Features
 
-- Create, search and edit customer records.
-- Book jobs, view a daily or complete schedule, reschedule and cancel bookings.
-- Register staff, allocate multiple people to a job and view staff schedules.
-- Prevent double bookings, including when rescheduling; display conflicting job details and warn of existing clashes at startup.
-- Record progress and statuses: Booked, In progress, On hold, Completed and Cancelled.
-- Record materials, quantities and unit costs in pounds sterling (GBP).
-- Complete jobs with outcome, recommendations and an optional customer sign-off reference.
-- Preview and export customer-facing plain-text reports; review internal job details.
+The CLI includes customer and staff management; bookings, staff conflict detection,
+progress, materials and completion records; customer service reports; CSV exports;
+automatic/manual backups and confirmed restoration; SMTP notifications and direct email;
+and daily/weekly/monthly schedules. All eleven original menu options are preserved.
 
-## Installation
+## Try demonstration data (without touching live records)
 
-Requires Python 3.10 or newer as the supported baseline. The application uses only Python's standard library. No pip installs, virtual environment or credentials are needed.
-
-Extract the release ZIP and open a terminal in the extracted directory:
+Run:
 
 ```bash
-python3 --version
-umask 077
-chmod +x JobSchedulingandManagementSystem_v1_0_1.py
-./JobSchedulingandManagementSystem_v1_0_1.py
+python3 create_demo.py
 ```
 
-Alternatively:
+Follow the printed command to open a newly created private demonstration directory.
+It contains three fictional customers, three staff members and six bookings including
+completed, overdue, today's, unassigned, overnight and cancelled jobs. Dates are
+relative to the day the generator runs. Email defaults to disabled and addresses
+use the reserved example.invalid domain. No live settings, logs or credentials are copied.
+The static sample at examples/demo_job_management.json is also fictional (dated
+31 December 2026); it is documentation only and is never installed as live data.
+
+## Email management (main menu option 10)
+
+Existing settings and notification prompts are preserved. If needed, configure SMTP (option 1), enable email (option 2), and test authentication (option 3). With Gmail, use smtp.gmail.com, port 587 and STARTTLS, or port 465 and SSL/TLS, your account email and an app password. Password is read from JOB_SMTP_PASSWORD.
+
+- 6: Send an email — choose a customer, staff member or enter a single address. Enter a subject and message; enter a single period on its own line to finish. An empty message cancels.
+- 7: Send a test email — default recipient is the configured sender address; change if desired.
+- 8: Email existing job report — select a job, send the customer-facing report to the saved customer address.
+- 4 and 5: view email activity and manually retry failed or unresolved submissions.
+
+All sends require email enabled, preview and explicit confirmation. An accepted message means the SMTP server accepted it, not proof that it reached the inbox. Verify receipt locally. A retry of an uncertain submission may produce a duplicate. Logs contain recipients and message bodies; keep them private.
+
+## Optional password launcher for Linux Mint
+
+Use the launcher instead of the direct Python command:
 
 ```bash
-python3 JobSchedulingandManagementSystem_v1_0_1.py
+./run_job_management.sh
 ```
 
-Run as your normal user, not root. Keep the program in a directory you own and can write to. See [INSTALL.md](INSTALL.md) for existing-data upgrades, permissions and demonstration setup.
-
-## Using the program
-
-| Main menu | Purpose |
-| --- | --- |
-| 1. Customer details | Create, search and edit customer records |
-| 2. Job bookings | Book, view, reschedule or cancel jobs |
-| 3. Staff allocation | Manage staff, allocate/remove assignments, view schedules |
-| 4. Job progress | Update status, add notes and view history |
-| 5. Materials used | Record or remove materials and view costs |
-| 6. Completion records | Complete a job and record sign-off |
-| 7. Customer reports | Preview/export reports and view customer job history |
-| 0. Exit | Exit the application |
-
-Use local dates and times in `YYYY-MM-DD HH:MM` format. End time must be later than start time.
-
-**Suggested workflow:** create a customer and staff member; book a job; allocate staff; record progress and materials; complete the job; export its customer report.
-
-### Scheduling rules
-
-A staff ID may not be assigned to overlapping active jobs, even if start times differ. Booked, In progress and On hold count as active. Completed and Cancelled jobs do not block a new assignment. Jobs that touch at an endpoint are allowed; no travel or setup buffer is imposed. Existing clashes are reported at startup, not automatically removed. Staff identity is based on the record ID, so avoid duplicate records for one person.
-
-Jobs are cancelled rather than deleted. Staff assignments can be removed from active jobs; staff records themselves are not permanently deleted through the menu. Completed and cancelled jobs are retained for reporting.
-
-## Data storage and privacy
-
-Data is stored beside the Python script in `job_management.json` and created on the first successful write. Exported reports appear under `job_reports/`. A failed write does not intentionally replace the existing file; saves use a temporary file and atomic replacement.
-
-**Do not publish real customer, staff, job, report or backup files.** The supplied `.gitignore` excludes the normal runtime paths but cannot protect files already tracked or arbitrary renamed copies. Inspect staged files before committing. Store business data in a private directory, back it up manually and keep only one instance of the application running.
-
-The data is plain text and the program has no login, encryption, multi-user locking, access levels or automatic backup/restore. See [SECURITY.md](SECURITY.md) for the release review and limitations.
-
-## Demonstration
-
-The example dataset in [examples/job_management.example.json](examples/job_management.example.json) is entirely synthetic. It contains fictitious companies and staff, reserved non-deliverable email domains, blank phone numbers, sample bookings and a completion record. Never overwrite a real data file with the example. Follow the separate test-directory instructions in [INSTALL.md](INSTALL.md).
-
-## Tests
-
-From the project directory:
+If the password is not already set or stored in the desktop keyring, the launcher asks once, without echoing it. To store your password in your Linux desktop keyring (optional, requires an available unlocked Secret Service, such as GNOME Keyring):
 
 ```bash
-python3 -m unittest discover -s tests -v
+sudo apt install libsecret-tools
+./run_job_management.sh --store-password
+./run_job_management.sh
 ```
 
-All 27 automated tests passed on Python 3.12.16 (Linux). Tests use temporary directories, leaving live records untouched. The v1.0.1 application source is byte-for-byte identical to the user-tested version. See [CHANGELOG.md](CHANGELOG.md) and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md).
+To remove the saved secret:
 
-## Licence
+```bash
+./run_job_management.sh --clear-password
+```
 
-A distribution licence has not yet been selected by the author. No open-source licence is implied; obtain permission before redistribution or reuse.
+Passwords are not written to the Python file, launcher, or JSON. If desktop keyring retrieval fails, the launcher prompts for the password in an interactive terminal. The shell environment variable is passed only to the launched process; an already-exported variable takes precedence. The launcher uses the same keyring identifier as v1.3, so there is no need to store the password again if your earlier setup worked.
+
+## Calendar and scheduling (main menu option 11)
+
+- Today, selected date, week (Monday to Sunday), and monthly calendar.
+- Month grid counts active jobs for each date (not completed or cancelled); monthly details list all statuses.
+- Upcoming open jobs (today plus 29 days), overdue open jobs, unassigned open jobs, and staff schedules for the next 30 calendar days.
+- Jobs which span midnight show on all affected dates; a job ending exactly at midnight is excluded from the following day.
+- Views are read-only and use the existing booking records and local time.
+
+## Data and privacy
+
+No real job records or secrets are distributed in this archive. Keep job_management.json, job_email_settings.json, job_email_activity.json, job_backups/, job_exports/ and job_reports/ private. Back up email settings/activity separately from the job JSON backups. Do not publish customer data or credentials.
+
+
+## Preparing a GitHub repository
+
+This repository contains the approved v1.4 release. Earlier v1.0.1 source remains available for reference. Before committing,
+review the staged files with `git status --short` and `git diff --cached --stat`.
+The included .gitignore excludes runtime data and common credential files, but it
+does not remove files that Git already tracks or secrets in existing history.
+Publish a fresh copy of this clean package rather than your working data directory.
+Choose a licence before describing the code as open source; no licence has been
+assumed on your behalf.
+
+See [INSTALL.md](INSTALL.md) for upgrade guidance, [CHANGELOG.md](CHANGELOG.md) for release history, [SECURITY_REVIEW.md](SECURITY_REVIEW.md) for security findings
+and limitations, and requirements.txt for dependency documentation.
+
+## Operational limitations
+
+Single-user local CLI; do not run two instances against the same directory.
+Daily backups are refreshed on successful saves and startup; the process must run
+to perform backups. JSON, reports and logs are not encrypted. Use a private
+directory and separate encrypted/off-device backups for business records.
+The email activity log is not part of automatic job backups.

@@ -1,24 +1,27 @@
 # Changelog
 
-## 1.0.1 — 2026-12-30
+## v1.4 — 2026-12-31
+- Release preparation based on the tested v1.3 ZIP; no business workflow or JSON schema changes.
+- New text reports are created with owner-only file permissions on POSIX; new report directories use owner-only permissions.
+- Reject non-ASCII and excessively long numeric menu inputs without crashing.
+- Reject malformed message IDs and unsafe subject headers in saved email activity before retries.
+- Updated versioned launcher with existing keyring identifier preserved.
+- Added in-place installer, dependency documentation, Git ignore rules, synthetic demo data and isolated demo generator, security review, and release testing.
+- Original 28 automated tests retained; three additional security/regression tests added.
 
-### Fixed
-- Compare parsed date/time intervals instead of raw date strings.
-- Normalise numeric-string staff references when loading existing data.
-- Reject overlapping staff allocations and rescheduling attempts; leave the original booking unchanged.
+## v1.3
+- Manual customer, staff and arbitrary-address emails; test email; existing report email.
+- Calendar and scheduling views: daily, weekly, monthly, upcoming, overdue, unassigned, staff schedule.
+- Optional Linux desktop keyring launcher; 28 automated tests; all 30 user acceptance checks reported passed.
 
-### Added
-- Clear conflict warnings showing the affected job number, title, schedule and staff ID/name.
-- Startup detection of existing double bookings without silently deleting assignments.
-- Release documentation, private-data exclusions, synthetic example records and automated regression tests.
+## v1.2
+- Configurable optional TLS SMTP, environment-variable password, connection testing, event notifications, preview and confirmation, logging and manual retries.
 
-### Unchanged
-- Standalone Python CLI, standard-library-only dependencies, JSON storage and existing seven-menu workflow.
-- Completed and cancelled jobs do not block new assignments; back-to-back jobs are permitted.
+## v1.1
+- Four CSV exports, automatic daily backup retention (30 calendar days), manual backup and confirmed restore with pre-restoration safety copy.
 
-### Acceptance
-- User reported all 10 local regression checklist items passed on Linux Mint.
-- This package preserves the already-tested v1.0.1 application source exactly.
+## v1.0.1
+- Corrections to staff ID handling and overlapping booking detection.
 
-## 1.0 — Initial tested release
-Customer details, bookings, staff allocation, progress, materials, completion records and plain-text reports.
+## v1.0
+- Initial CLI: customers, jobs, staff, progress, materials, completion and customer service reports; JSON storage.

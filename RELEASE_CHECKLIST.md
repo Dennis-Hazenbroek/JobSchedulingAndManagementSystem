@@ -1,14 +1,10 @@
-# Release checklist — v1.0.1
+# Release checklist — v1.4
 
-- [x] Preserve the locally accepted v1.0.1 source unchanged.
-- [x] User confirmed 10/10 regression checklist items on Linux Mint.
-- [x] Public-safe synthetic example data and runtime-data exclusions.
-- [x] README, installation, changelog and security review.
-- [x] 27 automated regression tests passed (Python 3.12.16, Linux).
-- [x] Git ignore rules verified in a disposable local repository.
-- [ ] Author selects a distribution licence (including whether to keep the code proprietary).
-- [ ] Review repository contents and existing Git history; ensure no real records or secrets.
-- [ ] Explicit author approval to publish to GitHub.
-- [ ] Tag `v1.0.1` and create a GitHub Release after approval.
-
-No GitHub repository has been created, modified, pushed or published as part of packaging. The original v1.0 and subsequent v1.1 development files are not changed or included.
+- [x] Preserve v1.3 functionality and existing JSON compatibility.
+- [x] Retain original 28 automated tests and add three hardening tests (31/31 passed).
+- [x] User approved v1.4 for GitHub publication.
+- [x] Verify clean package contents, synthetic demonstration data and file checksums.
+- [x] Verify installer, simulated keyring integration, demo isolation and ignore rules.
+- [x] Include README, installation, changelog, security review and dependencies.
+- [ ] Author selects distribution licence (no open-source licence implied).
+- [ ] Optional Git tag and formal GitHub Release.

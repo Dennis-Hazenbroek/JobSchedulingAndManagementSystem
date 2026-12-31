@@ -1,0 +1,3 @@
+# Python 3.8+ with SSL support.
+# No third-party Python packages required.
+# Optional Linux desktop keyring: system package libsecret-tools (not pip).
